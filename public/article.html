@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章管理</title>
+    <!-- 使用CDN替代本地路径 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        .container { margin-top: 30px; }
+        .article-card { transition: transform 0.2s, box-shadow 0.2s; }
+        .article-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .action-buttons { display: flex; gap: 10px; }
+        .empty-state { text-align: center; padding: 40px; color: #6c757d; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">我的博客</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="add-article-btn">
+                            <i class="fa fa-plus"></i> 发布文章
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-4">文章管理</h2>
+        
+        <!-- 文章列表 -->
+        <div class="row" id="articles-container">
+            <div class="empty-state">
+                <p>加载中...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发布/编辑文章模态框 -->
+    <div class="modal fade" id="article-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-title">发布新文章</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="article-form">
+                        <input type="hidden" id="article-id">
+                        <div class="mb-3">
+                            <label for="article-title" class="form-label">标题</label>
+                            <input type="text" class="form-control" id="article-title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="article-content" class="form-label">内容</label>
+                            <textarea class="form-control" id="article-content" rows="8" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="article-category" class="form-label">分类</label>
+                            <select class="form-control" id="article-category">
+                                <option value="技术">技术</option>
+                                <option value="生活">生活</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="save-article">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 使用Bootstrap 5的CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadArticles();
+            
+            document.getElementById('add-article-btn').addEventListener('click', function() {
+                document.getElementById('modal-title').textContent = '发布新文章';
+                document.getElementById('article-form').reset();
+                document.getElementById('article-id').value = '';
+                const modal = new bootstrap.Modal(document.getElementById('article-modal'));
+                modal.show();
+            });
+            
+            document.getElementById('save-article').addEventListener('click', saveArticle);
+        });
+
+        // 加载文章列表
+        function loadArticles() {
+            fetch('/api/articles')
+                .then(response => {
+                    if (!response.ok) throw new Error('获取文章失败');
+                    return response.json();
+                })
+                .then(articles => {
+                    renderArticles(articles);
+                })
+                .catch(error => {
+                    console.error('错误:', error);
+                    showError('加载文章失败');
+                });
+        }
+
+        // 渲染文章到页面
+        function renderArticles(articles) { 
+            const container = document.getElementById('articles-container'); // 修复ID
+            container.innerHTML = '';
+            
+            if(articles.length === 0){
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa fa-file-text fa-3x mb-3"></i>
+                        <p>暂无文章，点击上方"发布文章"开始创作</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            articles.forEach(article => {
+                const card = document.createElement('div');
+                card.className = 'col-md-6 col-lg-4 mb-4';
+                card.innerHTML = `
+                    <div class="card article-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">${escapeHtml(article.title)}</h5>
+                            <p class="card-text text-muted small mt-auto">
+                                分类: ${escapeHtml(article.category)} | 发布于: ${article.date}
+                            </p>
+                            <div class="action-buttons mt-2">
+                                <button class="btn btn-sm btn-primary view-btn" data-id="${article.id}">
+                                    <i class="fa fa-eye"></i> 查看
+                                </button>
+                                <button class="btn btn-sm btn-warning edit-btn" data-id="${article.id}">
+                                    <i class="fa fa-edit"></i> 编辑
+                                </button>
+                                <button class="btn btn-sm btn-danger delete-btn" data-id="${article.id}">
+                                    <i class="fa fa-trash"></i> 删除
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            bindArticleEvents();
+        }
+
+        // 绑定文章事件
+        function bindArticleEvents() {
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    viewArticle(id);
+                });
+            });
+
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    editArticle(id);
+                });
+            });
+
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    deleteArticle(id);
+                });
+            });
+        }
+
+        // 保存文章
+        function saveArticle() {
+            const id = document.getElementById('article-id').value;
+            const article = {
+                title: document.getElementById('article-title').value,
+                content: document.getElementById('article-content').value,
+                category: document.getElementById('article-category').value
+            };
+
+            // 简单验证
+            if (!article.title.trim() || !article.content.trim()) {
+                showError('标题和内容不能为空');
+                return;
+            }
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/articles/${id}` : '/api/articles';
+
+            fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(article)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error(id ? '更新失败' : '发布失败');
+                return response.json();
+            })
+            .then(data => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('article-modal'));
+                modal.hide();
+                loadArticles();
+                showSuccess(data.message);
+            })
+            .catch(error => showError(error.message));
+        }
+
+        // 查看文章
+        function viewArticle(id) {
+            fetch(`/api/articles/${id}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('文章不存在');
+                    return response.json();
+                })
+                .then(article => {
+                    alert(`标题：${article.title}\n\n内容：${article.content.substring(0, 100)}...`);
+                })
+                .catch(error => showError(error.message));
+        }
+
+        // 编辑文章
+        function editArticle(id) {
+            fetch(`/api/articles/${id}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('文章不存在');
+                    return response.json();
+                })
+                .then(article => {
+                    document.getElementById('modal-title').textContent = '编辑文章';
+                    document.getElementById('article-id').value = article.id;
+                    document.getElementById('article-title').value = article.title;
+                    document.getElementById('article-content').value = article.content;
+                    document.getElementById('article-category').value = article.category;
+                    
+                    const modal = new bootstrap.Modal(document.getElementById('article-modal'));
+                    modal.show();
+                })
+                .catch(error => showError(error.message));
+        }
+
+        // 删除文章
+        function deleteArticle(id) {
+            if (confirm('确定要删除这篇文章吗？此操作不可撤销。')) {
+                fetch(`/api/articles/${id}`, { method: 'DELETE' })
+                    .then(response => {
+                        if (!response.ok) throw new Error('删除失败');
+                        return response.json();
+                    })
+                    .then(data => {
+                        showSuccess(data.message);
+                        loadArticles();
+                    })
+                    .catch(error => showError(error.message));
+            }
+        }
+
+        // 工具函数
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function showError(message) {
+            alert('错误: ' + message);
+        }
+
+        function showSuccess(message) {
+            alert('成功: ' + message);
+        }
+    </script>
+</body>
+</html>
