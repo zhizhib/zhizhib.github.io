@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous"> -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <script src="node_modules/jquery/dist/jquery.slim.js"></script>
+    <script src="node_modules/popper.js/dist/popper.min.js"></script>
+    <script src="node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+
+    <link rel="stylesheet" href="bs.css">
+    <link rel="stylesheet" href="color.css">
+    <link rel="stylesheet" href="./iconfont/iconfont.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+    <script src="bs.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>ZhiZhib</title>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="#">ZhiZhib</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+                <a class="nav-link" href="#page-2">介绍 <span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#page-3">项目</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                文章
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="#page-4">Java</a>
+                <a class="dropdown-item" href="#">题解</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#">综合</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#page-5">联系我</a>
+            </li>
+            </ul>
+            <form class="form-inline my-2 my-lg-0">
+            <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+            </form>
+        </div>
+    </nav>
+    <div class="container-fluid">
+        <div class="row" style="justify-content: center;">
+            <div id="page-1">
+                <!-- 开始页面 -->
+                <div class="animated start" id="start">
+                    <h2 id="name">ZhiZhiBai</h2>
+                    <!-- 光影 -->
+                    <div class="light_shadow">
+                        <div id="start-content">Hi,I'm ZhiZhiBai</div>
+                        <div id="start-content1">Welcome to my space</div>
+                        <div id="start-light">
+                            <img id="img-cat" src="images/cat.png" alt="">
+                        </div>
+                    </div>
+                    <div >
+                    </div>
+                </div>
+                
+                <div class="arrows" id="arrows">
+                    <div class="arrow"></div>
+                    <div class="arrow"></div>
+                    <div class="arrow"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div id="page-2">
+                <!-- 背景视频 -->
+                <video class="bg-video" id="bg-video" autoplay loop muted playsinline>
+                    <source src="images/water.mp4" type="video/mp4">
+                </video>
+                <!-- 名片my -->
+                <div class="my-shell">
+                    <div class="my-photo">
+                        <img src="images/dog.gif" alt="">
+                    </div>
+                    <div class="my-content">
+                        <div class="my-text">
+                            <h3>ZhiZhib</h3>
+                            <h6>个人空间</h6>
+                        </div>
+                        <div class="my-btn">
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="my-box">
+                        <i class="iconfont icon-github" data-href="https://github.com/zhizhib"></i>
+                        <i class="iconfont icon-QQ" data-href="qq:123456"></i> <!-- QQ链接格式 -->
+                        <i class="iconfont icon-youxiang" data-href="mailto:your@email.com"></i> <!-- 邮件格式 -->
+                        <i class="iconfont icon-xiaohongshubiji" data-href="https://xiaohongshu.com"></i>
+                    </div>
+                </div>
+                <div class="box1">
+                    <!-- 时间显示 -->
+                    <div class="time-display">
+                        <span style="font-size: 25px;">持续进步，就在</span>
+                        <div id="current-time"></div>
+                        <div id="current-date"></div>
+                    </div>
+                    
+                    <!-- 日历 -->
+                    <div class="calendar">
+                        <!-- 月份导航 -->
+                        <div class="calendar-header">
+                            <button id="prev-month" class="month-nav">
+                                <i class="fa fa-chevron-left"></i>
+                            </button>
+                            <h2 id="current-month"></h2>
+                            <button id="next-month" class="month-nav">
+                                <i class="fa fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- 星期标题 -->
+                        <div class="weekdays">
+                            <div class="weekday weekend">日</div>
+                            <div class="weekday">一</div>
+                            <div class="weekday">二</div>
+                            <div class="weekday">三</div>
+                            <div class="weekday">四</div>
+                            <div class="weekday">五</div>
+                            <div class="weekday weekend">六</div>
+                        </div>
+                        
+                        <!-- 日历网格 -->
+                        <div id="calendar-grid" class="calendar-grid">
+                            <!-- 日历日期将通过JS动态生成 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="box2">
+                    <div class="quote-content">
+                        <i class="fa fa-quote-left quote-icon"></i>
+                        <p id="quote-text"></p>
+                        <i class="fa fa-quote-right quote-icon"></i>
+                        <button class="change-quote" id="change-quote">
+                            <i class="fa fa-refresh"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="cards">
+                    <div class="glass" style="--r: -30;" data-text="Mysql">
+                        <i class="iconfont icon-mysql"></i>
+                    </div>
+                    <div class="glass" style="--r: 20;" data-text="Redis">
+                        <i class="iconfont icon-Redis"></i>
+                    </div>
+                </div>
+                <div class="cards">
+                    <div class="glass" style="--r: -15;" data-text="Java">
+                        <i class="iconfont icon-java"></i>
+                    </div>
+                    <div class="glass" style="--r: 5;" data-text="Code">
+                        <i class="iconfont icon-vscode-insiders"></i>
+                    </div>
+                    <div class="glass" style="--r: 25;" data-text="Vue">
+                        <i class="iconfont icon-vue"></i>
+                    </div>
+                    <div class="glass" style="--r: -15;" data-text="SpringBoot">
+                        <i class="iconfont icon-bxl-spring-boot"></i>
+                    </div>
+                </div>
+                <!-- 视差内容 -->
+                <!-- <section>
+                    <img src="images/bg.jpg" id="bg">
+                    <img src="images/moon.png" id="moon">
+                    <img src="images/mountain.png" id="mountains">
+                    <img src="images/road.png" id="road">
+                    <h2 id="text"></h2>
+                </section> -->
+            </div>
+        </div>
+        <div class="row">
+            <div class="page-3" id="page-3">
+                <div class="pro-card">
+                    <img src="images/test1.png" alt="">
+                    <h4>项目一</h4>
+                    <div class="content-wrapper">
+                        <div class="pro-content">
+                            <p>项目一的详细描述，展示了项目的技术实现和功能。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="pro-card">
+                    <img src="images/test1.png" alt="">
+                    <h4>项目二</h4>
+                    <div class="content-wrapper">
+                        <div class="pro-content">
+                            <p>项目二的详细描述，展示了项目的技术实现和功能。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="pro-card">
+                    <img src="images/test1.png" alt="">
+                    <h4>项目三</h4>
+                    <div class="content-wrapper">
+                        <div class="pro-content">
+                            <p>项目一的详细描述，展示了项目的技术实现和功能。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="page-4" id="page-4">
+                <span>技术文章</span>
+                <div class="box3">
+                    <div class="panel active"
+                        style="background-image: url('images/p1.jpg')">
+                    </div>
+                    <div class="panel"
+                        style="background-image: url('images/p2.jpg')">
+                        <h3>Wild Forest</h3>
+                    </div>
+                    <div class="panel"
+                        style="background-image: url('images/p3.jpg')">
+                        <h3>Sunny Beach</h3>
+                    </div>
+                    <div class="panel"
+                        style="background-image: url('images/p1.jpg')">
+                        <h3>City on Winter</h3>
+                    </div>
+                    <div class="panel"
+                        style="background-image: url('images/p2.jpg')">
+                        <h3>Mountains - Clouds</h3>
+                    </div>
+                </div>
+                <a href="article.html">查看更多</a>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    // 箭头翻页
+    const arr = document.getElementById('arrows');
+    arr.addEventListener('click',()=>{
+        const next = document.getElementById('bg-video');
+        // window.scrollBy({
+        //     top:800,
+        //     left:0,
+        //     behavior:'smooth'
+        // });
+        next.scrollIntoView({
+            behavior:'smooth',
+            block:'start'
+        })
+    })
+
+    // 个人标签
+    $('.my-btn').click(function(){
+        $(this).toggleClass('active');
+        $('.my-box').toggleClass('open');
+    });
+
+    // 给所有图标绑定点击事件
+    document.querySelectorAll('.my-box i').forEach(icon => {
+        icon.addEventListener('click', function() {
+            // 获取自定义属性中的链接地址
+            const url = this.getAttribute('data-href');
+            if (url) {
+                // 跳转到对应链接
+                window.open(url, '_blank'); // _blank 表示在新窗口打开
+            }
+        });
+    });
+</script>
+<!-- 日历 -->
+<script>
+    // DOM元素
+    const currentMonthEl = document.getElementById('current-month');
+    const calendarGridEl = document.getElementById('calendar-grid');
+    const currentTimeEl = document.getElementById('current-time');
+    const currentDateEl = document.getElementById('current-date');
+    const prevMonthBtn = document.getElementById('prev-month');
+    const nextMonthBtn = document.getElementById('next-month');
+
+    // 当前日期
+    let currentDate = new Date();
+    let currentDisplayMonth = new Date(currentDate);
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCalendar(currentDisplayMonth);
+        updateTime();
+        
+        // 每秒更新时间
+        setInterval(updateTime, 1000);
+        
+        // 月份切换事件
+        prevMonthBtn.addEventListener('click', () => {
+            currentDisplayMonth.setMonth(currentDisplayMonth.getMonth() - 1);
+            renderCalendar(currentDisplayMonth);
+        });
+        
+        nextMonthBtn.addEventListener('click', () => {
+            currentDisplayMonth.setMonth(currentDisplayMonth.getMonth() + 1);
+            renderCalendar(currentDisplayMonth);
+        });
+    });
+
+    // 渲染日历
+    function renderCalendar(date) {
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        
+        // 更新月份标题
+        const monthNames = ["一月", "二月", "三月", "四月", "五月", "六月", 
+                            "七月", "八月", "九月", "十月", "十一月", "十二月"];
+        currentMonthEl.textContent = `${year}年 ${monthNames[month]}`;
+        
+        // 清空日历网格
+        calendarGridEl.innerHTML = '';
+        
+        // 获取当月第一天是星期几
+        const firstDay = new Date(year, month, 1).getDay();
+        
+        // 获取当月的天数
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        // 添加空白格子
+        for (let i = 0; i < firstDay; i++) {
+            const emptyDay = document.createElement('div');
+            emptyDay.className = 'calendar-day empty';
+            calendarGridEl.appendChild(emptyDay);
+        }
+        
+        // 添加日期格子
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dayEl = document.createElement('div');
+            const isCurrentDay = day === currentDate.getDate() && 
+                                    month === currentDate.getMonth() && 
+                                    year === currentDate.getFullYear();
+            const dayOfWeek = new Date(year, month, day).getDay();
+            const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+            
+            // 设置基础类名
+            let classNames = 'calendar-day';
+            if (isCurrentDay) classNames += ' current-day';
+            if (isWeekend && !isCurrentDay) classNames += ' weekend';
+            
+            dayEl.className = classNames;
+            dayEl.textContent = day;
+            calendarGridEl.appendChild(dayEl);
+        }
+    }
+
+    // 更新时间显示
+    function updateTime() {
+        const now = new Date();
+        
+        // 更新时间
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        currentTimeEl.textContent = `${hours}:${minutes}:${seconds}`;
+        
+        // 更新日期
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1;
+        const day = now.getDate();
+        const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+        const weekday = weekdays[now.getDay()];
+        currentDateEl.textContent = `${year}年${month}月${day}日 ${weekday}`;
+    }
+</script>
+<!-- 鸡汤 -->
+<script>
+        // 鸡汤语录数组
+        const quotes = [
+            "生活就像海洋，只有意志坚强的人才能到达彼岸。",
+            "成功不是终点，失败也不是终结，只有勇气才是永恒。",
+            "每一个不曾起舞的日子，都是对生命的辜负。",
+            "人生重要的不是所站的位置，而是所朝的方向。",
+            "如果你想走到高处，就要使用自己的两条腿。",
+            "生活总会给你另一个机会，这个机会叫明天。",
+            "I will try ,anything once",
+            "执着于理想，纯粹与当下",
+            "昨天已逝，明天尚远，今天才是老天赐予的礼物。",
+            "别让未来的你，讨厌现在不努力的自己。",
+            "种一棵树最好的时间是十年前和现在",
+            "生命不是要超越别人，而是要超越自己。",
+            "我与我，周旋久，宁做我",
+            "当你觉得为时已晚的时候，恰恰是最早的时候。",
+            "努力不一定成功，但放弃一定失败。",
+            "危楼高百尺，手可摘星辰。",
+            "即使脚步放慢，也不要停止前进。",
+            "每一次努力，都是幸运的伏笔。"
+        ];
+
+        // DOM元素
+        const quoteTextEl = document.getElementById('quote-text');
+        const changeQuoteBtn = document.getElementById('change-quote');
+        let lastIndex = -1; // 记录上一次的索引，避免重复
+
+        // 初始化显示一句鸡汤
+        document.addEventListener('DOMContentLoaded', () => {
+            showRandomQuote();
+        });
+
+        // 显示随机鸡汤
+        function showRandomQuote() {
+            // 确保不重复显示上一句
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (randomIndex === lastIndex && quotes.length > 1);
+            
+            lastIndex = randomIndex;
+            
+            // 添加动画效果
+            quoteTextEl.style.opacity = '0';
+            setTimeout(() => {
+                quoteTextEl.textContent = quotes[randomIndex];
+                quoteTextEl.style.opacity = '1';
+                quoteTextEl.classList.add('fade-in');
+                // 移除动画类，以便下次能重新触发
+                setTimeout(() => {
+                    quoteTextEl.classList.remove('fade-in');
+                }, 500);
+            }, 300);
+        }
+
+        // 绑定换一句按钮事件
+        changeQuoteBtn.addEventListener('click', showRandomQuote);
+</script>
+<!-- 项目卡片 -->
+<script>
+    $('.pro-card').on('click', function (e) {
+    let card = $(e.currentTarget)
+    let card_offset_scrolltop = $(card).offset().top - $(window).scrollTop()
+
+    $(card).css('--data-offset-top', card_offset_scrolltop * -1 + 'px')
+
+    $(card).toggleClass('active')
+
+    let ratio = 1.1
+    let height = $(window).height()
+    height -= $(card).find('img').outerHeight() * ratio
+    height -= $(card).find('h4').outerHeight() * ratio
+    height /= ratio
+
+    $(card).find('.content').css('height', height)
+
+    if ($(card).hasClass('active')) {
+        $('body').addClass('noscroll')
+    } else {
+        $('body').removeClass('noscroll')
+    }
+    })
+</script>
+</html>

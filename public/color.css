@@ -1,0 +1,22 @@
+:root{
+    --white:#fff;
+    --gray:#babbbc;
+    --black:#000;
+    --black-50:rgba(0, 0, 0, 0.5);
+    --blue0:#d5eef6;
+    --blue1:rgb(172,224,249);
+    --blue1-30:rgba(172,224,249,0.3);
+    --blue1-50: rgba(172,224,249,0.7);
+    --blue2: rgb(102, 153, 153);
+    --blue3:#207892;
+    --blue2-50: rgba(102,153,153,0.5);
+    --primary:#6366f1;
+    --secondary:#8b5cf6;
+    --accent:#ec4899;
+
+    --body-width: 480px;
+    --card-width: 420px;
+    --card-height: 280px;
+    --img-height: 226px;
+    --img-height-expanded: 320px;
+}

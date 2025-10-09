@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸡汤语录展示</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --blue1-30: rgba(59, 130, 246, 0.3); /* 示例蓝色值，可根据实际定义调整 */
+        }
+        
+        .box2{
+            position: absolute;
+            background-color: var(--blue1-30);
+            width: 800px;
+            height: 100px;
+            top: 8%;
+            left: 36%;
+            border-radius: 15%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        .quote-content {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        #quote-text {
+            font-size: 18px;
+            text-align: center;
+            line-height: 1.6;
+            flex-grow: 1;
+            padding: 0 20px;
+            transition: opacity 0.5s ease;
+        }
+        
+        .quote-icon {
+            color: rgba(0, 0, 0, 0.5);
+            font-size: 24px;
+        }
+        
+        .change-quote {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .change-quote:hover {
+            color: rgba(0, 0, 0, 0.9);
+            transform: rotate(180deg);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="box2">
+        <div class="quote-content">
+            <i class="fa fa-quote-left quote-icon"></i>
+            <p id="quote-text"></p>
+            <i class="fa fa-quote-right quote-icon"></i>
+            <button class="change-quote" id="change-quote">
+                <i class="fa fa-refresh"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 鸡汤语录数组
+        const quotes = [
+            "生活就像海洋，只有意志坚强的人才能到达彼岸。",
+            "成功不是终点，失败也不是终结，只有勇气才是永恒。",
+            "每一个不曾起舞的日子，都是对生命的辜负。",
+            "人生重要的不是所站的位置，而是所朝的方向。",
+            "如果你想走到高处，就要使用自己的两条腿。",
+            "生活总会给你另一个机会，这个机会叫明天。",
+            "做你自己，因为别人都有人做了。",
+            "微笑是最好的语言，善良是最好的名片。",
+            "昨天已逝，明天尚远，今天才是老天赐予的礼物。",
+            "别让未来的你，讨厌现在不努力的自己。",
+            "你若盛开，清风自来。",
+            "生命不是要超越别人，而是要超越自己。",
+            "内心的平静始于不再让他人控制你的情绪。",
+            "当你觉得为时已晚的时候，恰恰是最早的时候。",
+            "努力不一定成功，但放弃一定失败。",
+            "幸福不在于拥有多少，而在于珍惜多少。",
+            "即使脚步放慢，也不要停止前进。",
+            "每一次努力，都是幸运的伏笔。"
+        ];
+
+        // DOM元素
+        const quoteTextEl = document.getElementById('quote-text');
+        const changeQuoteBtn = document.getElementById('change-quote');
+        let lastIndex = -1; // 记录上一次的索引，避免重复
+
+        // 初始化显示一句鸡汤
+        document.addEventListener('DOMContentLoaded', () => {
+            showRandomQuote();
+        });
+
+        // 显示随机鸡汤
+        function showRandomQuote() {
+            // 确保不重复显示上一句
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (randomIndex === lastIndex && quotes.length > 1);
+            
+            lastIndex = randomIndex;
+            
+            // 添加动画效果
+            quoteTextEl.style.opacity = '0';
+            setTimeout(() => {
+                quoteTextEl.textContent = quotes[randomIndex];
+                quoteTextEl.style.opacity = '1';
+                quoteTextEl.classList.add('fade-in');
+                // 移除动画类，以便下次能重新触发
+                setTimeout(() => {
+                    quoteTextEl.classList.remove('fade-in');
+                }, 500);
+            }, 300);
+        }
+
+        // 绑定换一句按钮事件
+        changeQuoteBtn.addEventListener('click', showRandomQuote);
+    </script>
+</body>
+</html>

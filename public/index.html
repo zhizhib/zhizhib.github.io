@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html long="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML,CSS学习</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_scss.css">
+    <link rel="stylesheet" href="./iconfont/iconfont.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+    <script src="jscode.js"></script>
+</head>
+<div>
+    <!-- 开始页面 -->
+    <div id="page-1">
+        <div class="animated start" id="start">
+            <h2 id="name">ZhiZhiBai</h2>
+            <!-- 光影 -->
+            <div class="light_shadow">
+                <div id="start-text">水光潋滟晴方好</div>
+                <div id="start-light"></div>
+            </div>
+        </div>
+        <div class="arrows" id="arrows">
+            <div class="arrow"></div>
+            <div class="arrow"></div>
+            <div class="arrow"></div>
+        </div>
+    </div>
+
+    <!-- 视差 -->
+    <div id="page-2">
+        <!-- 名片my -->
+        <div class="my-shell">
+            <div class="my-photo">
+                <img src="images/test1.png" alt="">
+            </div>
+            <div class="my-content">
+                <div class="my-text">
+                    <h3>ZhiZhib</h3>
+                    <h6>bjy的个人网站</h6>
+                </div>
+                <div class="my-btn">
+                    <span></span>
+                </div>
+            </div>
+            <div class="my-box">
+                <i class="iconfont icon-github"></i>
+                <i class="iconfont icon-QQ"></i>
+                <i class="iconfont icon-youxiang"></i>
+                <i class="iconfont icon-xiaohongshubiji"></i>
+                <i class="iconfont icon-xiaohongshubiji"></i>
+            </div>
+        </div>
+        <!-- 视差内容 -->
+        <section>
+            <img src="images/bg.jpg" id="bg">
+            <img src="images/moon.png" id="moon">
+            <img src="images/mountain.png" id="mountains">
+            <img src="images/road.png" id="road">
+            <h2 id="text"></h2>
+        </section>
+    </div>
+
+
+    <!-- 眼睛跟随 -->
+    <!-- <div id="face-div">
+        <div class="face">
+            <div class="eyes">
+                <div class="eye"></div>
+                <div class="eye"></div>
+            </div>
+        </div>
+    </div> -->
+
+</body>
+<script>
+
+    // 箭头翻页
+    const arr = document.getElementById('arrows');
+    arr.addEventListener('click',()=>{
+        const next = document.getElementById('bg');
+        // window.scrollBy({
+        //     top:500,
+        //     left:0,
+        //     behavior:'smooth'
+        // });
+        next.scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+    })
+    })
+
+    // 个人标签
+    $('.my-btn').click(function(){
+        $(this).toggleClass('active');
+        $('.my-box').toggleClass('open');
+    });
+</script>
+</html>
